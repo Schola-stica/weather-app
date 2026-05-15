@@ -1,38 +1,218 @@
-.App {
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.app h1 {
+  color: white;
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.search-bar {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.search-input {
+  flex: 1;
+  padding: 1rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 50px;
+  outline: none;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.search-button {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  background-color: #ff6b6b;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.search-button:hover {
+  background-color: #ff5252;
+  transform: scale(1.05);
+}
+
+.weather-card {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.weather-card h2 {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.weather-icon img {
+  width: 100px;
+  height: 100px;
+}
+
+.weather-info p {
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
+  color: #555;
+}
+
+.loading, .error {
+  color: white;
+  font-size: 1.2rem;
+  margin-top: 2rem;
+  padding: 1rem;
+  background: rgba(0,0,0,0.3);
+  border-radius: 10px;
+}
+
+.error {
+  background: rgba(255,0,0,0.3);
+}
+.theme-toggle {
+  margin-bottom: 1.5rem;
+  padding: 0.6rem 1.5rem;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.dark {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  min-height: 100vh;
+}
+
+.dark .weather-card {
+  background: #0f3460;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.dark .weather-card h2 {
+  color: #e0e0e0;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.dark .weather-info p {
+  color: #c0c0c0;
+}
+
+.dark .weather-icon p {
+  color: #c0c0c0;
+}
+.unit-toggle {
+  margin-bottom: 1.5rem;
+  margin-left: 0.5rem;
+  padding: 0.6rem 1.5rem;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+
+.unit-toggle:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+.forecast-container {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.forecast-container h3 {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.forecast-list {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.forecast-card {
+  flex: 1;
+  text-align: center;
+  padding: 0.8rem;
+  background: #f5f5f5;
+  border-radius: 10px;
+}
+
+.forecast-day {
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 0.3rem;
+}
+
+.forecast-temp {
+  font-size: 1.1rem;
+  color: #667eea;
+  font-weight: bold;
+}
+
+.forecast-desc {
+  font-size: 0.75rem;
+  color: #777;
+  margin-top: 0.3rem;
+}
+
+.dark .forecast-container {
+  background: #0f3460;
+}
+
+.dark .forecast-container h3 {
+  color: #e0e0e0;
+}
+
+.dark .forecast-card {
+  background: #16213e;
+}
+
+.dark .forecast-day {
+  color: #e0e0e0;
+}
+
+.dark .forecast-desc {
+  color: #aaa;
 }
