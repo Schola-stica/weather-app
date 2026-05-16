@@ -4,7 +4,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { fetchStart, fetchSuccess, fetchForecastSuccess, fetchFailure } from './store/weatherSlice';
 import SearchBar from './components/SearchBar';
 import WeatherCard from './components/WeatherCard';
-import ForecastCard from './components/forecastcard';
+import ForecastCard from './components/ForecastCard';
 import './App.css';
 
 const App = () => {
@@ -52,6 +52,7 @@ const App = () => {
     }
   };
 
+  // eslint-disable-next-line
   useEffect(() => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
